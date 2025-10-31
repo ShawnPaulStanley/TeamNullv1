@@ -193,6 +193,18 @@ const Hero = () => {
           </motion.div>
         </div>
       </div>
+
+      {/* Down Arrow */}
+      <motion.div
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20"
+        initial={{ y: 0, opacity: 0.7 }}
+        animate={{ y: [0, 16, 0], opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 16L20 28L30 16" stroke="#AEFF00" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </motion.div>
     </section>
   )
 }

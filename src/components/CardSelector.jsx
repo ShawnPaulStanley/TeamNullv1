@@ -110,44 +110,6 @@ const CardSelector = () => {
               ))}
             </motion.div>
           </AnimatePresence>
-
-          {/* Navigation Buttons */}
-          <div className="flex justify-center items-center gap-6">
-            <motion.button
-              onClick={prevCards}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-16 h-16 rounded-full bg-primary text-base font-black text-4xl flex items-center justify-center shadow-xl hover:bg-primary/80 transition-colors"
-            >
-              ←
-            </motion.button>
-
-            {/* Page Indicator */}
-            <div className="flex gap-3">
-              {Array.from({ length: totalGroups }).map((_, index) => (
-                <motion.button
-                  key={index}
-                  onClick={() => setCurrentIndex(index)}
-                  className={`h-3 rounded-full transition-all ${
-                    currentIndex === index
-                      ? 'bg-secondary w-12'
-                      : 'bg-primary/30 w-3 hover:bg-primary/50'
-                  }`}
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.9 }}
-                />
-              ))}
-            </div>
-
-            <motion.button
-              onClick={nextCards}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-16 h-16 rounded-full bg-primary text-base font-black text-4xl flex items-center justify-center shadow-xl hover:bg-primary/80 transition-colors"
-            >
-              →
-            </motion.button>
-          </div>
         </div>
       </div>
     </section>
