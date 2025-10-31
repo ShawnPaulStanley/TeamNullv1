@@ -1,0 +1,17 @@
+/* Custom Font - Extenda 20 Micro */
+/* Place your font file in this same folder with one of these names: */
+/* - extenda20-micro.ttf */
+/* - extenda20-micro.otf */
+/* - extenda20-micro.woff */
+/* - extenda20-micro.woff2 */
+
+@font-face {
+  font-family: 'Extenda20Micro';
+  src: url('./extenda20-micro.woff2') format('woff2'),
+       url('./extenda20-micro.woff') format('woff'),
+       url('./extenda20-micro.ttf') format('truetype'),
+       url('./extenda20-micro.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

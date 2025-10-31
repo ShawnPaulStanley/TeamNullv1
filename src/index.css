@@ -1,0 +1,79 @@
+/* Load custom fonts directly to avoid @import edge cases */
+@font-face {
+  font-family: 'Extenda20Micro';
+  src: url('/fonts/extenda20-micro.woff2') format('woff2'),
+       url('/fonts/extenda20-micro.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HomemadeApple';
+  src: url('/fonts/homemade-apple.regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cyberpunk font for NULL */
+@font-face {
+  font-family: 'Cyberpunk';
+  src: url('/fonts/Cyberpunk-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  background-color: #000000;
+  color: #0a0a1f;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar-track {
+  background: #AEFF00;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF00C1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #AEFF00;
+}
+
+/* Hide scrollbar for Firefox */
+* {
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for IE and Edge */
+body {
+  -ms-overflow-style: none;
+}
+
+@layer utilities {
+  .gradient-border {
+    border: 2px solid transparent;
+    background: linear-gradient(#AEFF00, #AEFF00) padding-box,
+                linear-gradient(135deg, #000000, #FF00C1, #00F0C0) border-box;
+  }
+}
