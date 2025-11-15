@@ -1,342 +1,273 @@
-import React, { useState, useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+﻿import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import styled from "styled-components";
 
 const Team = () => {
-  const [hoveredMember, setHoveredMember] = useState(null)
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const sectionRef = useRef(null)
-  
-  // Scroll-based animations
+  const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"]
-  })
-  
-  // Title animations
-  const titleScale = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.5, 1.2, 1, 0.8])
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0.3])
-  
-  // Cards container animations
-  const cardsScale = useTransform(scrollYProgress, [0.1, 0.4, 0.95], [0.7, 1, 0.98])
-  const cardsOpacity = useTransform(scrollYProgress, [0.1, 0.3, 0.95, 1], [0, 1, 1, 0.8])
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
 
-  const teams = {
-    Klean: [
-      { 
-        name: 'Pooja', 
-        role: 'CEO', 
-        gradient: 'from-secondary to-supporting',
-        image: '/members/pooja.jpg',
-        quote: 'Turning data into insights.'
-      },
-      { 
-        name: 'Namrata', 
-        role: 'COO', 
-        gradient: 'from-tertiary to-primary',
-        image: '/members/namrata.jpg',
-        quote: 'Design is where art meets function.'
-      },
-      { 
-        name: 'Shawn', 
-        role: 'CTO', 
-        gradient: 'from-primary to-supporting',
-        image: '/members/shawn.jpg',
-        quote: 'Code is poetry written in logic.'
-      },
-    ],
-    NullAccess: [
-      { 
-        name: 'Jennifer', 
-        role: 'CEO', 
-        gradient: 'from-primary to-tertiary',
-        image: '/members/jennifer.jpeg',
-        quote: 'Crafting experiences pixel by pixel.'
-      },
-      { 
-        name: 'Rose', 
-        role: 'COO', 
-        gradient: 'from-supporting to-secondary',
-        image: '/members/rose.jpg',
-        quote: 'Automating the impossible.'
-      },
-      { 
-        name: 'Armaan', 
-        role: 'CTO', 
-        gradient: 'from-secondary to-tertiary',
-        image: '/members/armaan.jpeg',
-        quote: 'Building the backbone of innovation.'
-      },
-    ]
-  }
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+  const y = useTransform(scrollYProgress, [0, 0.2], [100, 0]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  }
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50, rotateY: -30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      rotateY: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.6, 0.05, 0.01, 0.9],
-      },
-    },
-  }
+  const members = [
+    { name: "Shawn", image: "/members/shawn.jpg" },
+    { name: "Armaan", image: "/members/armaan.jpeg" },
+    { name: "Jerem", image: null },
+    { name: "Namrata", image: "/members/namrata.jpg" },
+    { name: "Jennifer", image: "/members/jennifer.jpeg" },
+    { name: "Praneet", image: null },
+    { name: "Pooja", image: "/members/pooja.jpg" },
+    { name: "Rose", image: "/members/rose.jpg" },
+    { name: "Joash", image: null },
+    { name: "Jaden", image: null },
+    { name: "Jonathan", image: null },
+    { name: "Denny", image: null },
+  ];
 
   return (
-    <section ref={sectionRef} id="team" className="relative min-h-screen flex items-center justify-center py-20 px-6">
-      {/* Hover Image Preview - Follows Cursor */}
-      {hoveredMember && (
-        <div 
-          className="fixed pointer-events-none"
-          style={{ 
-            zIndex: 10000,
-            left: mousePosition.x + 20,
-            top: mousePosition.y + 20
-          }}
-        >
-          <div className={`w-64 h-64 rounded-2xl overflow-hidden border-4 border-black shadow-2xl bg-gradient-to-br ${hoveredMember.gradient}`}>
-            <img
-              src={hoveredMember.image}
-              alt={hoveredMember.name}
-              className="w-full h-full object-cover"
-            />
+    <section ref={containerRef} className="min-h-screen relative py-32">
+      <motion.div
+        style={{ opacity, y }}
+        className="max-w-7xl mx-auto px-6"
+      >
+        <h2 className="text-6xl md:text-8xl font-extenda text-primary mb-20 text-center">
+          THE TEAM
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
+          {members.map((member, index) => (
+            <TeamMemberCard key={index} member={member} />
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+};
+
+const TeamMemberCard = ({ member }) => {
+  return (
+    <StyledWrapper>
+      <div className="card">
+        <button className="mail">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={24}
+            height={24}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect width={20} height={16} x={2} y={4} rx={2} />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </button>
+        <div className="profile-pic">
+          {member.image ? (
+            <img src={member.image} alt={member.name} />
+          ) : (
+            <svg
+              version="1.1"
+              width="100%"
+              height="100%"
+              viewBox="0 0 500 500"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id={`grad-${member.name}`}
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop
+                    offset="0%"
+                    style={{ stopColor: "#AEFF00", stopOpacity: 1 }}
+                  />
+                  <stop
+                    offset="50%"
+                    style={{ stopColor: "#FF00C1", stopOpacity: 1 }}
+                  />
+                  <stop
+                    offset="100%"
+                    style={{ stopColor: "#00F0C0", stopOpacity: 1 }}
+                  />
+                </linearGradient>
+              </defs>
+              <rect
+                width="500"
+                height="500"
+                fill={`url(#grad-${member.name})`}
+              />
+            </svg>
+          )}
+        </div>
+        <div className="bottom">
+          <div className="content">
+            <span className="name">{member.name}</span>
+          </div>
+          <div className="bottom-bottom">
+            <div className="social-links-container"></div>
           </div>
         </div>
-      )}
-
-      <div className="max-w-7xl w-full">
-        <motion.div
-          style={{ 
-            scale: titleScale,
-            opacity: titleOpacity
-          }}
-          className="mb-16"
-        >
-          <h2 className="text-6xl md:text-8xl font-black mb-4">
-            <span className="text-primary">Meet The </span>
-            <span className="text-secondary">Teams</span>
-          </h2>
-          <p className="text-xl text-tertiary font-light tracking-wide">
-            Two teams, infinite possibilities
-          </p>
-        </motion.div>
-
-        {/* Team Klean */}
-        <motion.div
-          style={{ 
-            scale: cardsScale,
-            opacity: cardsOpacity
-          }}
-          className="mb-16"
-        >
-          <motion.h3 
-            className="text-4xl md:text-5xl font-bold text-tertiary mb-8 text-center"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
-          >
-            Klean
-          </motion.h3>
-          
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"
-          >
-            {teams.Klean.map((member, index) => (
-              <motion.div
-                key={member.name}
-                variants={cardVariants}
-                whileHover={{ scale: 1.05, rotateY: 5 }}
-                className="relative group cursor-pointer perspective-1000"
-                onMouseEnter={() => setHoveredMember(member)}
-                onMouseLeave={() => setHoveredMember(null)}
-                onMouseMove={(e) => {
-                  setMousePosition({ x: e.clientX, y: e.clientY })
-                }}
-              >
-                <div className="relative h-80 rounded-2xl overflow-hidden gradient-border">
-                  {/* Background gradient */}
-                  <motion.div
-                    className={`absolute inset-0 bg-gradient-to-br ${member.gradient} opacity-20`}
-                    whileHover={{ opacity: 0.4 }}
-                    transition={{ duration: 0.3 }}
-                  />
-
-                  {/* Content */}
-                  <div className="relative h-full flex flex-col items-center justify-center p-8 bg-base/95 backdrop-blur-sm">
-                    {/* Avatar circle */}
-                    <motion.div
-                      className={`w-32 h-32 rounded-full bg-gradient-to-br ${member.gradient} mb-6 flex items-center justify-center text-5xl font-black text-base`}
-                      whileHover={{ rotate: 360, scale: 1.1 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      {member.name[0]}
-                    </motion.div>
-
-                    {/* Name */}
-                    <motion.h3
-                      className="text-3xl font-bold text-primary mb-2 transition-all"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      {member.name}
-                    </motion.h3>
-
-                    {/* Role */}
-                    <p className="text-tertiary text-sm tracking-wider uppercase font-medium">
-                      {member.role}
-                    </p>
-
-                    {/* Hover effect overlay */}
-                    <motion.div
-                      className="absolute inset-0 border-2 border-secondary rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-                      initial={false}
-                    />
-                  </div>
-                </div>
-
-                {/* Glow effect on hover */}
-                <motion.div
-                  className={`absolute -inset-0.5 bg-gradient-to-r ${member.gradient} rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity -z-10`}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* Team NullAccess */}
-        <motion.div
-          style={{ 
-            scale: cardsScale,
-            opacity: cardsOpacity
-          }}
-          className="mb-16"
-        >
-          <motion.h3 
-            className="text-4xl md:text-5xl font-bold text-secondary mb-8 text-center"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
-          >
-            NullAccess
-          </motion.h3>
-          
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          >
-            {teams.NullAccess.map((member, index) => (
-              <motion.div
-                key={member.name}
-                variants={cardVariants}
-                whileHover={{ scale: 1.05, rotateY: 5 }}
-                className="relative group cursor-pointer perspective-1000"
-                onMouseEnter={() => setHoveredMember(member)}
-                onMouseLeave={() => setHoveredMember(null)}
-                onMouseMove={(e) => {
-                  setMousePosition({ x: e.clientX, y: e.clientY })
-                }}
-              >
-                <div className="relative h-80 rounded-2xl overflow-hidden gradient-border">
-                  {/* Background gradient */}
-                  <motion.div
-                    className={`absolute inset-0 bg-gradient-to-br ${member.gradient} opacity-20`}
-                    whileHover={{ opacity: 0.4 }}
-                    transition={{ duration: 0.3 }}
-                  />
-
-                  {/* Content */}
-                  <div className="relative h-full flex flex-col items-center justify-center p-8 bg-base/95 backdrop-blur-sm">
-                    {/* Avatar circle */}
-                    <motion.div
-                      className={`w-32 h-32 rounded-full bg-gradient-to-br ${member.gradient} mb-6 flex items-center justify-center text-5xl font-black text-base`}
-                      whileHover={{ rotate: 360, scale: 1.1 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      {member.name[0]}
-                    </motion.div>
-
-                    {/* Name */}
-                    <motion.h3
-                      className="text-3xl font-bold text-primary mb-2 transition-all"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      {member.name}
-                    </motion.h3>
-
-                    {/* Role */}
-                    <p className="text-tertiary text-sm tracking-wider uppercase font-medium">
-                      {member.role}
-                    </p>
-
-                    {/* Hover effect overlay */}
-                    <motion.div
-                      className="absolute inset-0 border-2 border-secondary rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-                      initial={false}
-                    />
-                  </div>
-                </div>
-
-                {/* Glow effect on hover */}
-                <motion.div
-                  className={`absolute -inset-0.5 bg-gradient-to-r ${member.gradient} rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity -z-10`}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* Team stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="grid grid-cols-3 gap-8 mt-20 text-center"
-        >
-          {[
-            { number: '6', label: 'Team Members' },
-            { number: '∞', label: 'Ideas Generated' },
-            { number: '24', label: 'Hours of Grind' },
-          ].map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              whileHover={{ scale: 1.1 }}
-              className="p-6"
-            >
-              <motion.h4
-                className="text-6xl font-black text-secondary mb-2"
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.7 + index * 0.1, type: 'spring', stiffness: 200 }}
-              >
-                {stat.number}
-              </motion.h4>
-              <p className="text-tertiary uppercase tracking-widest text-sm font-medium">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
       </div>
-    </section>
-  )
-}
+    </StyledWrapper>
+  );
+};
 
-export default Team
+const StyledWrapper = styled.div`
+  .card {
+    width: 280px;
+    height: 280px;
+    background: #000000;
+    border-radius: 32px;
+    padding: 3px;
+    position: relative;
+    box-shadow: rgba(174, 255, 0, 0.3) 0px 70px 30px -50px;
+    transition: all 0.5s ease-in-out;
+  }
+
+  .card .mail {
+    position: absolute;
+    right: 2rem;
+    top: 1.4rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .card .mail svg {
+    stroke: #aeff00;
+    stroke-width: 3px;
+    transition: stroke 0.3s ease;
+  }
+
+  .card .mail svg:hover {
+    stroke: #ff00c1;
+  }
+
+  .card .profile-pic {
+    position: absolute;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    top: 3px;
+    left: 3px;
+    border-radius: 29px;
+    z-index: 1;
+    border: 0px solid #aeff00;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out 0.2s, z-index 0.5s ease-in-out 0.2s;
+  }
+
+  .card .profile-pic img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-position: center center;
+    transition: all 0.5s ease-in-out 0s;
+  }
+
+  .card .profile-pic svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform-origin: 45% 20%;
+    transition: all 0.5s ease-in-out 0s;
+  }
+
+  .card .bottom {
+    position: absolute;
+    bottom: 3px;
+    left: 3px;
+    right: 3px;
+    background: #aeff00;
+    top: 80%;
+    border-radius: 29px;
+    z-index: 2;
+    box-shadow: rgba(174, 255, 0, 0.3) 0px 5px 5px 0px inset;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0s;
+  }
+
+  .card .bottom .content {
+    position: absolute;
+    bottom: 0;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 160px;
+  }
+
+  .card .bottom .content .name {
+    display: block;
+    font-size: 1.2rem;
+    color: #000000;
+    font-weight: bold;
+    font-family: "Extenda 20 Micro", sans-serif;
+  }
+
+  .card .bottom .bottom-bottom {
+    position: absolute;
+    bottom: 1rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card .bottom .bottom-bottom .social-links-container {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .card:hover {
+    border-top-left-radius: 55px;
+    box-shadow: rgba(255, 0, 193, 0.5) 0px 70px 30px -50px;
+  }
+
+  .card:hover .bottom {
+    top: 20%;
+    border-radius: 80px 29px 29px 29px;
+    background: linear-gradient(135deg, #aeff00 0%, #ff00c1 50%, #00f0c0 100%);
+    transition: all 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s;
+  }
+
+  .card:hover .profile-pic {
+    width: 100px;
+    height: 100px;
+    aspect-ratio: 1;
+    top: 10px;
+    left: 10px;
+    border-radius: 50%;
+    z-index: 3;
+    border: 7px solid #aeff00;
+    box-shadow: rgba(174, 255, 0, 0.3) 0px 5px 5px 0px;
+    transition: all 0.5s ease-in-out, z-index 0.5s ease-in-out 0.1s;
+  }
+
+  .card:hover .profile-pic:hover {
+    transform: scale(1.3);
+    border-radius: 0px;
+  }
+
+  .card:hover .profile-pic img {
+    transform: scale(2.5);
+    object-position: center 25px;
+    transition: all 0.5s ease-in-out 0.5s;
+  }
+
+  .card:hover .profile-pic svg {
+    transform: scale(2.5);
+    transition: all 0.5s ease-in-out 0.5s;
+  }
+`;
+
+export default Team;
