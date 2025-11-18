@@ -13,18 +13,18 @@ const Team = () => {
   const y = useTransform(scrollYProgress, [0, 0.2], [100, 0]);
 
   const members = [
-    { name: "Shawn", image: "/members/shawn.jpg" },
+    { name: "Shawn", image: "/members/shawn.jpg", position: "center 30%" },
     { name: "Armaan", image: "/members/armaan.jpeg" },
-    { name: "Jerem", image: null },
+    { name: "Jerem", image: "/members/jerem.jpg" },
     { name: "Namrata", image: "/members/namrata.jpg" },
     { name: "Jennifer", image: "/members/jennifer.jpeg" },
-    { name: "Praneet", image: null },
+    { name: "Praneet", image: "/members/praneet.jpg" },
     { name: "Pooja", image: "/members/pooja.jpg" },
     { name: "Rose", image: "/members/rose.jpg" },
-    { name: "Joash", image: null },
-    { name: "Jaden", image: null },
-    { name: "Jonathan", image: null },
-    { name: "Denny", image: null },
+    { name: "Joash", image: "/members/joash.jpg" },
+    { name: "Jaden", image: "/members/jaden.jpg" },
+    { name: "Jonathan", image: "/members/jonathan.jpg" },
+    { name: "Denny", image: "/members/denny.jpg" },
   ];
 
   return (
@@ -69,7 +69,11 @@ const TeamMemberCard = ({ member }) => {
         </button>
         <div className="profile-pic">
           {member.image ? (
-            <img src={member.image} alt={member.name} />
+            <img 
+              src={member.image} 
+              alt={member.name}
+              style={member.position ? { objectPosition: member.position } : {}}
+            />
           ) : (
             <svg
               version="1.1"
@@ -199,18 +203,24 @@ const StyledWrapper = styled.div`
 
   .card .bottom .content {
     position: absolute;
-    bottom: 0;
+    bottom: 0.5rem;
     left: 1.5rem;
     right: 1.5rem;
     height: 160px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
   }
 
   .card .bottom .content .name {
     display: block;
-    font-size: 1.2rem;
+    font-size: 0.9rem;
     color: #000000;
-    font-weight: bold;
-    font-family: "Extenda 20 Micro", sans-serif;
+    font-weight: normal;
+    font-family: "Press Start 2P", cursive;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
   }
 
   .card .bottom .bottom-bottom {
@@ -252,21 +262,15 @@ const StyledWrapper = styled.div`
     box-shadow: rgba(174, 255, 0, 0.3) 0px 5px 5px 0px;
     transition: all 0.5s ease-in-out, z-index 0.5s ease-in-out 0.1s;
   }
-
-  .card:hover .profile-pic:hover {
-    transform: scale(1.3);
-    border-radius: 0px;
-  }
-
-  .card:hover .profile-pic img {
-    transform: scale(2.5);
-    object-position: center 25px;
-    transition: all 0.5s ease-in-out 0.5s;
-  }
-
+  /* Remove zoom; keep image naturally scaled inside the smaller circle */
+  .card:hover .profile-pic img,
   .card:hover .profile-pic svg {
-    transform: scale(2.5);
-    transition: all 0.5s ease-in-out 0.5s;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: none;
+    transition: none;
   }
 `;
 

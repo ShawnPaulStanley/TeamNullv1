@@ -12,6 +12,9 @@ const Hero = () => {
   
   // Dynamically load all images from public/pics folder
   const teamImages = [
+    '/pics/WhatsApp Image 2025-08-10 at 12.20.35_e53c0a37.jpg',
+    '/pics/WhatsApp Image 2025-08-12 at 18.53.25_eb2549ce.jpg',
+    '/pics/WhatsApp Image 2025-09-06 at 13.10.06_4b3c1c9d.jpg',
     '/pics/WhatsApp Image 2025-09-30 at 15.26.49_c7c15adf.jpg',
     '/pics/WhatsApp Image 2025-10-03 at 14.48.32_0446f7f6.jpg',
     '/pics/WhatsApp Image 2025-10-08 at 14.49.03_77035194.jpg',
@@ -21,6 +24,12 @@ const Hero = () => {
     '/pics/WhatsApp Image 2025-10-09 at 21.25.49_a15781f6.jpg',
     '/pics/WhatsApp Image 2025-10-23 at 14.43.29_52950a22.jpg',
     '/pics/WhatsApp Image 2025-10-27 at 22.18.59_4a9d02e9.jpg',
+    '/pics/WhatsApp Image 2025-10-29 at 11.18.52_87b063bb.jpg',
+    '/pics/WhatsApp Image 2025-10-29 at 11.19.06_2b365d55.jpg',
+    '/pics/WhatsApp Image 2025-10-30 at 15.42.06_cf88328e.jpg',
+    '/pics/WhatsApp Image 2025-11-05 at 21.47.18_69fb2271.jpg',
+    '/pics/WhatsApp Image 2025-11-05 at 21.47.19_612decda.jpg',
+    '/pics/WhatsApp Image 2025-11-14 at 23.32.33_ad22339b.jpg',
   ]
 
   useEffect(() => {
@@ -106,8 +115,8 @@ const Hero = () => {
             key={item.id}
             className="fixed pointer-events-none z-50 hidden lg:block"
             style={{
-              left: item.x - 100,
-              top: item.y - 120,
+              left: item.x - 150,
+              top: item.y - 150,
             }}
             initial={{ opacity: 0, scale: 0.5, rotate: 0 }}
             animate={{ 
@@ -124,13 +133,13 @@ const Hero = () => {
               ease: 'easeOut'
             }}
           >
-            <div className="relative max-w-xs rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative w-72 rounded-2xl overflow-hidden shadow-2xl">
               {/* Image container */}
-              <div className="relative rounded-2xl border-2 border-primary overflow-hidden">
+              <div className="relative rounded-2xl overflow-hidden">
                 <img
                   src={item.image}
                   alt="Team moment"
-                  className="w-auto h-auto max-h-96"
+                  className="w-full h-auto object-cover"
                 />
               </div>
             </div>
